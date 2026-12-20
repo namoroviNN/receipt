@@ -1,6 +1,6 @@
 // sw.js — офлайн-режим для «ReceiptOtrYAd» (DgrD otrYAd)
 // При каждом деплое новой версии увеличивайте номер в CACHE_NAME.
-const CACHE_NAME = 'cheki-2.6.1';   // = APP_VERSION в index.html — меняется с каждым релизом
+const CACHE_NAME = 'cheki-2.9.1';   // = APP_VERSION в index.html — меняется с каждым релизом
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
