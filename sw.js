@@ -1,7 +1,7 @@
-// sw.js — офлайн-режим для «Чеки»
+// sw.js — офлайн-режим для «ReceiptOtrYAd» (DgrD otrYAd)
 // При каждом деплое новой версии увеличивайте номер в CACHE_NAME.
-const CACHE_NAME = 'cheki-v12';
-const ASSETS = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+const CACHE_NAME = 'cheki-2.6.1';   // = APP_VERSION в index.html — меняется с каждым релизом
+const ASSETS = ['./', './index.html', './manifest.json', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-192.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(ASSETS)).then(() => self.skipWaiting()));
@@ -17,7 +17,7 @@ self.addEventListener('activate', e => {
 });
 
 /* ---------- Web Share Target (v2.2) ----------
-   Android / Chrome: «Поделиться» → «Чеки». Браузер шлёт POST multipart на ./share-target.
+   Android / Chrome: «Поделиться» → «ReceiptOtrYAd». Браузер шлёт POST multipart на ./share-target.
    Сохраняем файлы в IndexedDB «inbox» и открываем приложение — оно сразу запускает распознавание. */
 const SHARE_ACCEPT = /^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/i;
 function idbPutInbox(entry){

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#09090b"/><g transform="translate(256 256) scale(1.0) translate(-256 -246)"><g transform="translate(12 12)">
+  <path d="M206 120h176a22 22 0 0 1 22 22v236l-26-18-26 18-26-18-26 18-26-18-26 18-26-18-26 18V142a22 22 0 0 1 22-22z" fill="#b69df8" opacity=".62" transform="translate(-78 -18)"/>
+  <path d="M168 104h176a22 22 0 0 1 22 22v262l-27-19-27 19-27-19-28 19-27-19-27 19-27-19-28 19V126a22 22 0 0 1 22-22z" fill="#b69df8"/>
+  <rect x="196" y="164" width="120" height="22" rx="11" fill="#09090b"/>
+  <rect x="196" y="214" width="120" height="22" rx="11" fill="#09090b"/>
+  <rect x="196" y="264" width="72" height="22" rx="11" fill="#09090b"/>
+  <circle cx="300" cy="275" r="15" fill="#09090b"/>
+</g>
+</g></svg>

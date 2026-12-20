@@ -7,11 +7,11 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <script>try{var _t=localStorage.getItem('cheki.theme'),_d=document.documentElement;if(_t==='light'||_t==='custom'){var _c=localStorage.getItem('cheki.themeCss');if(_c){var _p=_c.split('|'),_s=document.createElement('style');_s.id='themeVars';_s.textContent=_p[0];document.head.appendChild(_s);_d.dataset.theme='custom';if(_p[1]==='1')_d.classList.add('tm-light');}else if(_t==='light'){_d.dataset.theme='light';}if(_t==='light'||(_c&&_c.split('|')[1]==='1'))document.querySelector('meta[name=apple-mobile-web-app-status-bar-style]').content='default';}else if(_t==='violet'){_d.dataset.theme='violet';}}catch(e){}</script>
-<meta name="apple-mobile-web-app-title" content="Чеки">
-<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-title" content="ReceiptOtrYAd">
+<meta name="theme-color" content="#09090b">
 <meta name="color-scheme" content="dark">
 <meta name="format-detection" content="telephone=no">
-<title>Чеки — сканер и цены</title>
+<title>ReceiptOtrYAd — чеки, расходы и цены</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="icon-192.png">
@@ -34,7 +34,7 @@ input::placeholder,textarea::placeholder{color:var(--text3)}
 svg{display:block}
 .vh{position:absolute!important;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0)}
 .tap{transition:transform .18s var(--ease),opacity .18s}
-.tap:active{transform:scale(.97);opacity:.8}
+.tap:active{}
 .num{font-variant-numeric:tabular-nums}
 
 /* ---------- layout ---------- */
@@ -227,7 +227,7 @@ svg{display:block}
 .sh-btn{color:var(--blue);font-size:calc(17px*var(--fs,1));padding:8px 8px;border-radius:calc(8px*var(--rk,1))}
 .sh-btn.bold{font-weight:600}
 .sh-btn.danger{color:var(--red)}
-.sh-btn:active{opacity:.5}
+.sh-btn:active{}
 .sh-x{width:30px;height:30px;border-radius:50%;background:rgba(118,118,128,.24);display:flex;align-items:center;justify-content:center;margin:0 6px;color:var(--text2)}
 .sh-x svg{width:12px;height:12px}
 .sheet-body{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:6px 16px calc(var(--sab) + 28px)}
@@ -361,7 +361,7 @@ input,textarea,select{user-select:text;-webkit-user-select:text;-webkit-touch-ca
 .toast{position:fixed;top:calc(var(--sat) + 10px);bottom:auto;left:50%;z-index:9999;width:auto;max-width:calc(100% - 32px);
   display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--card2);border:1px solid var(--sep);
   -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:calc(14px*var(--fs,1));font-weight:500;white-space:nowrap;line-height:1.3;
-  box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateX(-50%) translateY(calc(-100% - var(--sat) - 24px));transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+  box-shadow:0 10px 30px rgba(0,0,0,.45);transform:translateX(-50%) translateY(calc(-100% - var(--sat) - 24px));transition:transform .3s var(--ease)}
 .toast.show{transform:translateX(-50%) translateY(0)}
 .toast>span:last-child{overflow:hidden;text-overflow:ellipsis}
 
@@ -822,7 +822,7 @@ html:is([data-theme="light"],.tm-light) .catbtn.on{color:#000}
 /* ================= v2.0 · Шаг 3: виджеты ================= */
 .nav{position:relative}
 .nav-edit{position:absolute;right:4px;bottom:20px;font-size:calc(16px*var(--fs,1));font-weight:500;color:var(--blue);padding:6px 10px;border-radius:calc(10px*var(--rk,1))}
-.nav-edit:active{opacity:.5}
+.nav-edit:active{}
 html.editing-space .nav-edit{visibility:hidden}
 #homeTop>.upcoming:first-child,#homeTop>.seg+.upcoming{margin-top:0}
 #homeTop .upcoming{margin-bottom:12px}
@@ -906,7 +906,7 @@ html:is([data-theme="light"],.tm-light) .edit-bar .done{color:#fff;background:va
 html.editing-space #app{padding-bottom:calc(var(--sab) + 170px)}
 .wp-row{display:flex;align-items:center;gap:12px;padding:12px 14px;margin-bottom:8px;border-radius:calc(16px*var(--rk,1));background:var(--cell);border:var(--bw,.5px) solid var(--hair)}
 .wp-row b{display:block;font-size:calc(15px*var(--fs,1))}
-.wp-row span:not(.wt-ic){display:block;font-size:calc(12px*var(--fs,1));color:var(--text2);margin-top:2px;line-height:1.3}
+.wp-row span:not(.wt-ic):not(.wp-on){display:block;font-size:calc(12px*var(--fs,1));color:var(--text2);margin-top:2px;line-height:1.3}
 .wp-sizes{display:flex;gap:6px;flex-shrink:0}
 .wp-sizes button{height:30px;padding:0 9px;border-radius:calc(9px*var(--rk,1));font-size:calc(13px*var(--fs,1));font-weight:700;color:var(--blue);background:color-mix(in srgb,var(--blue) 14%,transparent)}
 @media (prefers-reduced-motion:reduce){.space.editing .w .w-body{animation:none!important}}
@@ -1136,7 +1136,7 @@ html[data-theme="light"] .bk-seg button.on,html.tm-light .bk-seg button.on{backg
 
 /* ===== Компактный режим: раскрывающиеся блоки ===== */
 .fold:not(.open) [data-fx]{display:none!important}
-.fold.open [data-fx]{animation:foldIn .32s cubic-bezier(.2,.8,.2,1) both}
+.fold.open [data-fx]{animation:foldIn .42s var(--ease) both}
 @keyframes foldIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 .fold-btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin:8px 0 2px;padding:9px 12px;border-radius:999px;background:var(--track);color:var(--text2);font-size:calc(14px*var(--fs,1));font-weight:600}
 .fold-btn svg,.hero-more svg,.set-fold .fc{width:16px;height:16px;transition:transform .25s}
@@ -1145,7 +1145,7 @@ html[data-theme="light"] .bk-seg button.on,html.tm-light .bk-seg button.on{backg
 .alerts>[data-fx]>*{margin-top:8px}
 .alerts+.fold-btn{margin-top:6px;padding:6px 12px;font-size:calc(13px*var(--fs,1))}
 .cyc-leg.fold:not(.open){display:none}
-.cyc-leg.fold.open{animation:foldIn .3s both}
+.cyc-leg.fold.open{animation:foldIn .42s var(--ease) both}
 .hero-more{display:inline-flex;align-items:center;gap:4px;color:inherit;font:inherit;background:none;padding:0;text-align:left}
 .basis-sw{display:inline-flex;align-items:center;gap:4px;background:none;padding:0;font:inherit;color:inherit;text-align:left;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .basis-sw .sw-ic{width:14px;height:14px;opacity:.75}
@@ -1168,7 +1168,7 @@ html[data-theme="light"] .bk-seg button.on,html.tm-light .bk-seg button.on{backg
 .set-fold .fc{color:var(--text3);flex-shrink:0}
 .set-fold.open{border-bottom-left-radius:0;border-bottom-right-radius:0}
 .set-fold-body.fold:not(.open){display:none}
-.set-fold-body.fold.open{animation:foldIn .3s both}
+.set-fold-body.fold.open{animation:foldIn .42s var(--ease) both}
 .set-fold-body .group:first-child,.set-fold-body.group{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
 .set-fold-body>.group{margin-top:0;border-top-left-radius:0;border-top-right-radius:0}
 :root[data-theme="custom"] .set-fold,:root[data-theme="custom"] .feed-all{box-shadow:var(--shadow)}
@@ -1196,6 +1196,162 @@ html:is([data-theme="light"],.tm-light) .verdict,html:is([data-theme="light"],.t
 
 .section-h{flex-wrap:wrap;row-gap:2px}
 .section-h small{white-space:nowrap;margin-left:auto}
+
+/* ===== О приложении ===== */
+.about-head{margin-top:22px;border-radius:calc(22px*var(--rk,1));padding:14px 18px}
+.about-head.open{border-radius:calc(22px*var(--rk,1)) calc(22px*var(--rk,1)) 0 0}
+.about-ic{width:46px;height:46px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--blue);background:color-mix(in srgb,var(--blue) 18%,var(--cell))}
+.about-ic svg{width:24px;height:24px;display:block}
+.about-head .t1{font-weight:600}
+.about-v{color:var(--text2);text-align:right;font-variant-numeric:tabular-nums}
+.about-v small{display:block;font-size:calc(12px*var(--fs,1));color:var(--text3)}
+.about-news .t1{display:block;margin-bottom:6px}
+.about-news .an{display:block;font-size:calc(13px*var(--fs,1));color:var(--text2);line-height:1.4;margin-top:3px}
+.about-news .an b{color:var(--text);font-weight:600;margin-right:6px;font-variant-numeric:tabular-nums}
+
+/* ===== 2.4.0 · Виджеты-аккордеоны ===== */
+.w.acc{background:var(--cell);border-radius:calc(22px*var(--rk,1));border:var(--bw,.5px) solid var(--hair);box-shadow:var(--shadow,none);overflow:hidden;align-self:start}
+html[data-theme="violet"] .w.acc{background:#161224;border-color:rgba(167,139,250,.16)}
+html:is([data-theme="light"],.tm-light) .w.acc{background:#fff}
+.acc-h{display:flex;align-items:center;gap:12px;width:100%;min-height:62px;padding:11px 14px;text-align:left;color:var(--text);background:none}
+.acc-ic{width:38px;height:38px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--cc,var(--blue));background:color-mix(in srgb,var(--cc,var(--blue)) 17%,transparent)}
+.acc-ic svg{width:20px;height:20px;display:block}
+.acc-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.acc-t b{font-size:calc(16px*var(--fs,1));font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;letter-spacing:-.005em}
+.acc-t small{font-size:calc(13px*var(--fs,1));color:var(--text2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.acc-v{flex-shrink:0;font-size:calc(17px*var(--fs,1));font-weight:700;white-space:nowrap;max-width:46%;overflow:hidden;text-overflow:ellipsis;font-family:var(--font-num,ui-rounded),"SF Pro Rounded",-apple-system,sans-serif}
+.acc-v small{font-size:.7em!important}
+.acc-chev{width:18px;height:18px;color:var(--text3);flex-shrink:0;transition:transform .4s var(--ease)}
+.w.acc.open .acc-chev{transform:rotate(180deg)}
+.w.acc.open .acc-v{opacity:0;max-width:0;transition:opacity .2s,max-width .3s}
+.acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .42s var(--ease)}
+.w.acc.open .acc-b{grid-template-rows:1fr}
+.acc-in{min-height:0;overflow:hidden}
+.acc-b .w-body{padding:0 4px 4px;opacity:0;transform:translateY(-6px);transition:opacity .25s,transform .4s var(--ease)}
+.w.acc.open .acc-b .w-body{opacity:1;transform:none;transition-delay:.06s}
+/* содержимое внутри раскрытой плашки — без второй рамки и дублей заголовков */
+.w.acc .w-body>.card,.w.acc .w-body>.cat-card,.w.acc .w-body>.chart-card{background:none!important;border:0!important;box-shadow:none!important;margin:0;padding-top:2px}
+.w.acc .w-body>.card>.wt-top,.w.acc .w-body>.card>.wc-h>b,.w.acc .w-body>.section-h:first-child{display:none}
+.w.acc .w-body>.card>.wc-h{justify-content:flex-end;min-height:0;margin-bottom:4px}
+.w.acc .w-body>.section-h:first-child+*{margin-top:0}
+.w.acc .w-body .group{margin-left:6px;margin-right:6px}
+.w.acc.s1x1 .acc-h{flex-wrap:wrap;gap:8px 10px;min-height:0;padding:12px}
+.w.acc.s1x1 .acc-t{flex-basis:calc(100% - 48px)}
+.w.acc.s1x1 .acc-v{order:5;max-width:100%;font-size:calc(19px*var(--fs,1));flex-basis:100%}
+.w.acc.s1x1 .acc-chev{position:absolute;right:10px;top:12px}
+.w.acc.s1x1{position:relative}
+.w.acc.s1x1 .acc-ic{width:32px;height:32px}
+.w.acc.s1x1 .acc-ic svg{width:17px;height:17px}
+.w-go{display:flex;align-items:center;justify-content:center;gap:4px;width:calc(100% - 8px);margin:10px 4px 6px;padding:10px;border-radius:999px;background:var(--track);color:var(--blue);font-size:calc(15px*var(--fs,1));font-weight:600}
+.w-go svg{width:15px;height:15px}
+.space:not(.editing){gap:10px}
+
+/* ===== 2.4.0 · Единая «дышащая» анимация нажатия ===== */
+.pressing{scale:var(--p1,.965);transition:scale .2s cubic-bezier(.3,.7,.4,1);animation:breathe 1.9s ease-in-out .22s infinite}
+.pressed-out{transition:scale .55s cubic-bezier(.2,1.5,.35,1)}
+@keyframes breathe{0%,100%{scale:var(--p1,.965)}50%{scale:var(--p2,.982)}}
+@media (prefers-reduced-motion:reduce){.pressing{animation:none}}
+
+.w.acc .w-body>.hero,.w.acc .w-body>.ov-card{background:none!important;border:0!important;box-shadow:none!important;padding-top:4px}
+.w.acc .w-body>.hero::before,.w.acc .w-body>.hero::after{display:none}
+.w.acc .feed-h{justify-content:flex-end;margin-top:-4px}
+.w.acc .feed-h>b{display:none}
+.nav:has(.nav-edit) .large-title{padding-right:92px}
+[data-view="receipts"] .large-title,#view-receipts .large-title{font-size:calc(30px*var(--fs,1));letter-spacing:-.01em}
+.w.acc:not(.open) .acc-in{visibility:hidden;transition:visibility 0s .42s}
+.w.acc.open .acc-in{visibility:visible}
+
+.wp-row.on{cursor:pointer}
+.wp-on{width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--save);color:#fff}
+.wp-on svg{width:14px;height:14px;display:block}
+.wp-rm{width:30px;height:30px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;background:var(--track);color:var(--text2)}
+.wp-rm svg{width:12px;height:12px}
+.wp-flash{animation:wpFlash 1.2s ease}
+@keyframes wpFlash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 3px var(--blue)}}
+
+.sk-cancel{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);z-index:4;margin:18px auto 6px;display:flex;align-items:center;justify-content:center;width:100%;max-width:340px;color:var(--red)!important;font-weight:600;background:color-mix(in srgb,var(--cell) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 8px 24px rgba(0,0,0,.28)}
+
+/* ===== 2.5.0 · Семейство DgrD otrYAd ===== */
+.fam-h .t1{font-weight:600}
+.fam-row{gap:12px;color:var(--text);text-decoration:none}
+.fam-ic{width:40px;height:40px;border-radius:10px;flex-shrink:0;box-shadow:0 0 0 .5px rgba(255,255,255,.12)}
+.fam-row b{display:block;font-weight:600}
+.fam-row small{display:block;font-size:calc(13px*var(--fs,1));color:var(--text2);margin-top:1px}
+.fam-tag{font-size:calc(12px*var(--fs,1));font-weight:600;color:var(--blue);background:color-mix(in srgb,var(--blue) 15%,transparent);padding:3px 9px;border-radius:999px;white-space:nowrap}
+.fam-go{color:var(--blue);font-weight:600;white-space:nowrap}
+.onb-fam{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:14px;font-size:calc(13px*var(--fs,1));color:var(--text2)}
+.onb-fam img{width:26px;height:26px;border-radius:7px;box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
+.onb-fam img+img{margin-left:-14px;box-shadow:0 0 0 2px var(--bg)}
+.onb-fam b{color:var(--text);font-weight:600}
+.app-badge img{border-radius:22%}
+
+.onb-brand{background:none!important;box-shadow:none!important}
+.onb-brand img{width:132px;height:132px;border-radius:30px;box-shadow:0 0 0 .5px rgba(255,255,255,.12),0 18px 50px color-mix(in srgb,var(--blue) 30%,transparent)}
+.onb-fam img+img{margin-left:0;box-shadow:0 0 0 .5px rgba(255,255,255,.14)}
+.onb-fam{flex-wrap:wrap;max-width:300px;margin-left:auto;margin-right:auto;text-align:left}
+.onb-fam span{flex:1;min-width:0;line-height:1.35}
+
+/* ===== 2.6.0 · Быстрый старт и гайд ===== */
+.qs-card{margin-top:12px;padding:14px 14px 10px;border-radius:calc(22px*var(--rk,1));background:var(--cell);border:var(--bw,.5px) solid color-mix(in srgb,var(--blue) 30%,var(--hair))}
+.qs-h{display:flex;align-items:center;gap:8px}
+.qs-h b{font-size:calc(17px*var(--fs,1));font-weight:700;flex:1}
+.qs-n{font-size:calc(13px*var(--fs,1));font-weight:600;color:var(--blue);font-variant-numeric:tabular-nums}
+.qs-x{width:26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--track);color:var(--text2)}
+.qs-x svg{width:11px;height:11px}
+.qs-bar{height:4px;border-radius:2px;background:var(--track);margin:10px 0 6px;overflow:hidden}
+.qs-bar i{display:block;height:100%;border-radius:2px;background:var(--blue);transition:width .6s var(--ease)}
+.qs-list{display:flex;flex-direction:column}
+.qs-i{display:flex;align-items:center;gap:10px;width:100%;padding:8px 2px;text-align:left;color:var(--text);font-size:calc(15px*var(--fs,1));background:none}
+.qs-i.done{color:var(--text3)}
+.qs-i.done .qs-t{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--text3) 60%,transparent)}
+.qs-ck{width:22px;height:22px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;border:1.6px solid var(--text3)}
+.qs-ck.on{background:var(--blue);border-color:var(--blue);color:var(--on-accent,#0E0B16)}
+.qs-ck svg{width:13px;height:13px;display:block}
+.qs-t{flex:1;min-width:0}
+.qs-go{color:var(--blue);font-weight:700;font-size:calc(18px*var(--fs,1))}
+.qs-guide{display:block;width:100%;margin-top:6px;padding:10px;border-radius:999px;background:color-mix(in srgb,var(--blue) 14%,transparent);color:var(--blue);font-weight:600;font-size:calc(14px*var(--fs,1))}
+.gd-lead{margin:2px 4px 14px;color:var(--text2);font-size:calc(15px*var(--fs,1));line-height:1.4}
+.gd-list{display:flex;flex-direction:column;gap:8px}
+.gd-card{display:flex;gap:12px;padding:12px 14px;border-radius:calc(18px*var(--rk,1));background:var(--cell);border:var(--bw,.5px) solid var(--hair)}
+.gd-ic{position:relative;width:40px;height:40px;border-radius:12px;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:var(--gc);background:color-mix(in srgb,var(--gc) 17%,transparent)}
+.gd-ic svg{width:21px;height:21px;display:block}
+.gd-ic i{position:absolute;right:-5px;bottom:-5px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--gc);color:#0E0B16;font-style:normal;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px var(--cell)}
+.gd-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gd-tx b{font-size:calc(16px*var(--fs,1));font-weight:600}
+.gd-tx span{font-size:calc(14px*var(--fs,1));color:var(--text2);line-height:1.38}
+.gd-btn{align-self:flex-start;margin-top:6px;padding:6px 12px;border-radius:999px;background:var(--track);color:var(--blue);font-size:calc(13px*var(--fs,1));font-weight:600}
+
+/* =====================================================================
+   2.6.1 · Единая дизайн-система (как в GymScope): два радиуса, одни кнопки, одни иконки
+   --r-card — карточки, плашки, группы (24 px в теме DgrD), --r-ctl — кнопки и поля (≈14 px), таблетки — 999px
+   ===================================================================== */
+:root{--r-card:calc(20px*var(--rk,1));--r-ctl:calc(12px*var(--rk,1));--btn-h:50px}
+.group,.card,.w.acc,.hero,.pcard,.chart-card,.cat-card,.ret-banner,.inbox-banner,.qs-card,.gd-card,.ntf-card,.feed-all,.tc-contrast,.ph-verdict,.mc-card,.upcoming,.shop-card,.radar,.as-group,.as-cancel,.stat3>div,.hero-split>div,.fixed-top>div,.mc-grid>div{border-radius:var(--r-card)!important}
+.set-fold{border-radius:var(--r-card)}
+.set-fold.open{border-radius:var(--r-card) var(--r-card) 0 0}
+.set-fold-body>.group,.set-fold-body.group{border-radius:0 0 var(--r-card) var(--r-card)!important}
+.btn-primary,.btn-secondary,.btn-plain,.btn-danger,.btn-scan,.btn-ghost,.search,.textarea,.addbar input,.catbtn,.photo,.tc-fonts button,.dep-quick .qchip{border-radius:var(--r-ctl)!important}
+.btn-primary,.btn-secondary,.btn-plain,.btn-danger,.btn-scan{min-height:var(--btn-h)}
+.btn-primary,.btn-scan{font-weight:600;letter-spacing:-.01em}
+.seg{border-radius:var(--r-ctl)!important}
+.seg::before{border-radius:calc(var(--r-ctl) - 2px)!important}
+.chip,.qchip,.fold-btn,.w-go,.btn-dep,.gd-btn,.qs-guide,.toast,.bk-seg,.sk-badge,.sk-note,.fam-tag,.badge,.infl,.rchip{border-radius:999px!important}
+/* иконки-круги */
+.tint-ic{border-radius:50%!important;background:color-mix(in srgb,var(--cc) 18%,transparent)!important;color:var(--cc)!important}
+.tint-ic svg{color:var(--cc)!important;stroke:currentColor}
+.tint-ic svg [fill]:not([fill="none"]){fill:currentColor}
+/* переключатели — фирменный акцент */
+input.switch:checked{background:var(--blue)!important}
+input.switch:checked::after{background:#fff}
+/* «Подробнее» под содержимым раскрытого виджета */
+.w.acc .w-body>.w-go{margin:8px 4px 4px;width:calc(100% - 8px)}
+/* тосты — в цвет карточек, с той же тонкой рамкой */
+:root[data-theme="custom"] .toast{background:color-mix(in srgb,var(--card3v) 94%,transparent);color:var(--text);border:1px solid var(--hair);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6)}
+.switch{border-radius:999px!important}
+.switch::before{border-radius:50%!important}
+:root[data-theme="custom"] .switch:not(:checked){background:var(--card3v)}
+#providerSeg{min-width:176px}
+#providerSeg button{padding:0 10px}
 </style>
 </head>
 <body>
@@ -1203,7 +1359,7 @@ html:is([data-theme="light"],.tm-light) .verdict,html:is([data-theme="light"],.t
 
   <!-- ============ ЧЕКИ ============ -->
   <section class="view active" id="view-receipts">
-    <header class="nav"><div class="nav-sub" id="todayLabel"></div><h1 class="large-title">Чеки</h1><button class="nav-edit" data-action="edit-space" data-space="home">Изменить</button></header>
+    <header class="nav"><div class="nav-sub" id="todayLabel"></div><h1 class="large-title">ReceiptOtrYAd</h1><button class="nav-edit" data-action="edit-space" data-space="home">Изменить</button></header>
     <div id="homeTop"></div>
     <div id="space-home"></div>
     <input type="file" id="fileInput" accept="image/*,image/webp,application/pdf,.pdf" class="vh">
@@ -1234,7 +1390,7 @@ html:is([data-theme="light"],.tm-light) .verdict,html:is([data-theme="light"],.t
     <header class="nav"><h1 class="large-title">Настройки</h1></header>
 
     <div class="group">
-      <div class="app-badge"><img id="appIconImg" alt=""><div><div style="font-size:19px;font-weight:600">Чеки</div><div class="muted" style="font-size:14px;margin-top:2px">Сканер чеков, аналитика и трекер цен</div></div></div>
+      <div class="app-badge"><img id="appIconImg" alt=""><div><div style="font-size:19px;font-weight:600">ReceiptOtrYAd</div><div class="muted" style="font-size:14px;margin-top:2px">Сканер чеков, аналитика и трекер цен</div></div></div>
     </div>
 
     <button type="button" class="set-fold tap" data-action="fold" data-id="ai" id="aiFoldHead"><span class="settings-icon" style="background:#5E5CE6"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/></svg></span><span class="grow"><span class="t1">Распознавание чеков (AI)</span><span class="t2" id="aiFoldSub"></span></span><svg class="fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
@@ -1267,8 +1423,16 @@ html:is([data-theme="light"],.tm-light) .verdict,html:is([data-theme="light"],.t
     <p class="foot" id="dataStats"></p>
     <input type="file" id="importInput" accept="application/json,.json" class="vh">
 
+    <button type="button" class="set-fold tap" data-action="guide"><span class="settings-icon" style="background:#B69DF8;color:#0E0B16"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.2v.1"/></svg></span><span class="grow"><span class="t1">Как пользоваться</span><span class="t2">Короткий гайд · 7 шагов</span></span><svg class="fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="transform:rotate(-90deg)"><path d="m6 9 6 6 6-6"/></svg></button>
     <button type="button" class="set-fold tap" data-action="fold" data-id="install"><span class="settings-icon" style="background:#636366"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.5h3"/></svg></span><span class="grow"><span class="t1">Как установить на iPhone</span></span><svg class="fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg></button>
     <div class="group fold set-fold-body" data-fold="install"><div class="row" style="align-items:flex-start"><span class="grow" style="font-size:15px;line-height:1.45;color:var(--text2)">Откройте сайт в Safari → кнопка «Поделиться» → «На экран “Домой”». Все данные хранятся только на этом устройстве; делайте резервную копию через «Экспорт».</span></div></div>
+
+    <button type="button" class="set-fold about-head tap" data-action="fold" data-id="about">
+      <span class="about-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-2-1.4-2 1.4-2-1.4-2 1.4-2-1.4L6 21z"/><path d="M9 8h6M9 12h6M9 16h3"/></svg></span>
+      <span class="grow"><span class="t1">О приложении</span><span class="t2" id="aboutSub"></span></span>
+      <svg class="fc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="set-fold-body fold" data-fold="about"><div class="group" id="aboutBody"></div><p class="foot" id="aboutFoot"></p></div>
   </section>
 </main>
 
@@ -1338,7 +1502,7 @@ function catSvg(cat){ return `<svg viewBox="0 0 24 24" fill="none" stroke="curre
 const PERIODS = {week:'Еженедельно',month:'Ежемесячно',year:'Ежегодно'};
 const UNITS = ['кг','л','шт'];
 const CURRENCIES = [['EUR','Евро €'],['USD','Доллар $'],['UAH','Гривна ₴'],['RUB','Рубль ₽']];
-const DEFAULTS = {periodBasis:'month',theme:'black',provider:'gemini',geminiKey:'',claudeKey:'',geminiModel:'gemini-3.8-flash',claudeModel:'claude-sonnet-5-5',currency:'EUR'};
+const DEFAULTS = {periodBasis:'month',theme:'custom',themeId:'dgrd',themeName:'DgrD Lilac',themeTokens:{bg:'#09090B',card:'#131217',accent:'#B69DF8',save:'#6EE7B7',text:'#F5F3FA',text2:'#B3B2B8',radius:24,borderW:1,borderA:8,shadow:'none',shadowK:0,font:'system',scale:100,danger:'#F27D72',control:'#1D1B24'},provider:'gemini',geminiKey:'',claudeKey:'',geminiModel:'gemini-3.8-flash',claudeModel:'claude-sonnet-5-5',currency:'EUR'};
 const LS_KEY = 'cheki.app.v1';
 const SCHEMA_VERSION = 4;
 const STORE_STYLE = {
@@ -1745,10 +1909,12 @@ async function callModel(provider, model, b64, prompt, signal, mime='image/jpeg'
 }
 async function recognize(b64, mime='image/jpeg'){ return aiRequest({prompt:buildPrompt(), b64, mime}); }
 /* общий запрос к AI: цепочка моделей + повторы при перегрузке (распознавание чеков и советы) */
-async function aiRequest({prompt, b64=null, mime='image/jpeg', userText=null, temperature=0.1}){
+async function aiRequest({prompt, b64=null, mime='image/jpeg', userText=null, temperature=0.1, signal=null}){
   const s = state.settings; const provider = s.provider==='claude' ? 'claude' : 'gemini';
   if(!currentKey()) throw new Error('Добавьте API-ключ в Настройках');
   const ctrl = new AbortController(); const timer = setTimeout(()=>ctrl.abort(), 120000);
+  const cancelled = () => !!(signal && signal.aborted);
+  if(signal){ if(signal.aborted) ctrl.abort(); else signal.addEventListener('abort', ()=>ctrl.abort(), {once:true}); }   // пользователь нажал «Отменить»
   try{
     const chain = modelChain(provider); let last = null, missing = false;
     for(const [mi, model] of chain.entries()){
@@ -1757,6 +1923,7 @@ async function aiRequest({prompt, b64=null, mime='image/jpeg', userText=null, te
       for(let attempt=1; !r.ok && isBusy(r.status, r.msg) && attempt<=2; attempt++){
         recogStatus(`Сервер ${provider==='claude'?'Claude':'Gemini'} занят, пробую ещё раз (${attempt}/2)…`);
         await sleep(attempt===1 ? 1500 : 4000);
+        if(cancelled()) throw Object.assign(new Error('Распознавание отменено'), {cancelled:true});
         r = await callModel(provider, model, b64, prompt, ctrl.signal, mime, userText, temperature);
       }
       if(!r.ok && isBusy(r.status, r.msg) && mi < chain.length-1) recogStatus(`Переключаюсь на ${chain[mi+1]}…`);
@@ -1772,6 +1939,7 @@ async function aiRequest({prompt, b64=null, mime='image/jpeg', userText=null, te
     }
     throw new Error(friendlyApiError(provider, last.status, last.msg));
   }catch(e){
+    if(cancelled() || e.cancelled) throw Object.assign(new Error('Распознавание отменено'), {cancelled:true});
     if(e.name==='AbortError') throw new Error('Превышено время ожидания ответа');
     if(e instanceof TypeError) throw new Error('Нет соединения или запрос заблокирован браузером');
     throw e;
@@ -2030,7 +2198,7 @@ const spendOf = lines => round2(sum(lines.filter(l=>!isPfand(l.category)).map(l=
 
 function renderReceipts(){
   $('#todayLabel').textContent = fDateLong(todayIso());
-  $('#homeTop').innerHTML = '<div id="inboxBanner"></div>' + alertsHtml();
+  $('#homeTop').innerHTML = '<div id="inboxBanner"></div>' + quickStartHtml() + alertsHtml();
   inboxBannerRefresh();
   renderSpace('home', homeCtx());
 }
@@ -2174,7 +2342,9 @@ function openReview(draft, opts={}){
   const isNew = !!opts.isNew;
   let loading = !!opts.pending, skTimer = 0, didSave = false;
   const sh = openSheet({tall:true, title: loading?'Распознаю…':(isNew?'Проверка чека':'Редактирование'),
-    onClose: ()=>{ clearInterval(skTimer); if(opts.onClosed) opts.onClosed(didSave); },
+    onClose: ()=>{ clearInterval(skTimer);
+      if(loading && opts.onCancel){ opts.onCancel(); toast('Распознавание отменено'); }   // закрыли во время распознавания — запрос к AI остановлен
+      if(opts.onClosed) opts.onClosed(didSave); },
     left:{label:'Отменить', action:async s=>{
       if(loading){ s.close(); return; }
       if(isNew){ const ok = await actionSheet({message:'Распознанный чек не будет сохранён.', actions:[{label:'Не сохранять', style:'destructive', value:true}], cancel:'Продолжить проверку'}); if(!ok) return; }
@@ -2204,7 +2374,8 @@ function openReview(draft, opts={}){
   const exclRid = isNew ? '__none__' : draft.id;
   let baseDate = draft.date;
   function render(){
-    if(loading){ sh.body.innerHTML = skeletonHtml(opts.image, opts.pdfName, opts); return; }
+    if(loading){ sh.body.innerHTML = skeletonHtml(opts.image, opts.pdfName, opts) + `<button type="button" class="btn-plain sk-cancel tap" id="skCancel">Отменить и вернуться</button>`;
+      $('#skCancel',sh.body).onclick = () => { haptic(); sh.close(); }; return; }
     const st = sh.body.scrollTop;
     const total = receiptTotal(draft);
     const pt = draft.printedTotal;
@@ -2257,7 +2428,7 @@ function openReview(draft, opts={}){
     skTimer = setInterval(()=>{ const el=$('#skStatus',sh.body); if(el && k<steps.length-1) el.textContent = steps[++k]; }, 2600);
     const onStatus = e => { clearInterval(skTimer); const el=$('#skStatus',sh.body); if(el) el.textContent = e.detail; };
     document.addEventListener('recogstatus', onStatus);
-    opts.pending.finally(()=>document.removeEventListener('recogstatus', onStatus));
+    opts.pending.finally(()=>document.removeEventListener('recogstatus', onStatus)).catch(()=>{});   // ошибка обрабатывается ниже
     opts.pending.then(rec=>{
       if(sh.closed) return;
       clearInterval(skTimer);
@@ -2267,7 +2438,7 @@ function openReview(draft, opts={}){
       sh.setTitle('Проверка чека'); buildProducts(); render(); haptic();
       sh.body.classList.add('reveal'); setTimeout(()=>sh.body.classList.remove('reveal'), 700);
       if(noDate) toast('Дата не распознана — проверьте её','warn');
-    }).catch(err=>{ if(sh.closed) return; sh.close(); if(opts.onError) setTimeout(()=>opts.onError(err), 350); });
+    }).catch(err=>{ if(sh.closed || err.cancelled) return; loading = false; sh.close(); if(opts.onError) setTimeout(()=>opts.onError(err), 350); });
   }
 }
 
@@ -2816,6 +2987,134 @@ function capitalInfo(p){
 }
 
 
+
+
+/* ---------- единая анимация нажатия: элемент слегка «вдавливается» и дышит, пока палец на нём ---------- */
+(()=>{
+  const SEL = 'button, a[href], [data-action], .tap, .row, .pcard, .chip, .qchip, .catrow, .mini-row, .sav-row, .tc-preset, label.field:has(input[type=checkbox])';
+  let el = null, x0 = 0, y0 = 0;
+  const release = () => {
+    if(!el) return;
+    const t = el; el = null;
+    t.classList.remove('pressing'); t.classList.add('pressed-out');
+    setTimeout(()=>t.classList.remove('pressed-out'), 560);
+  };
+  document.addEventListener('pointerdown', e => {
+    if(e.button > 0) return;
+    const t = e.target.closest(SEL);
+    if(!t || t.disabled || t.matches('input,select,textarea') || t.closest('.space.editing,.sheet-grab,.tabbar-in>.tab-ind')) return;
+    release();
+    const r = t.getBoundingClientRect(), big = r.width > 260 || r.height > 140;
+    t.style.setProperty('--p1', big ? '.982' : '.955');
+    t.style.setProperty('--p2', big ? '.99' : '.975');
+    el = t; x0 = e.clientX; y0 = e.clientY;
+    t.classList.add('pressing');
+  }, {passive:true});
+  document.addEventListener('pointermove', e => { if(el && Math.hypot(e.clientX-x0, e.clientY-y0) > 9) release(); }, {passive:true});
+  ['pointerup','pointercancel','scroll','dragstart'].forEach(ev => document.addEventListener(ev, release, {passive:true, capture:true}));
+})();
+
+
+/* =====================================================================
+   2.6.0 · Гайд для новых пользователей: «Быстрый старт» на главной + «Как пользоваться»
+   ===================================================================== */
+function quickStartSteps(){
+  return [
+    {id:'key', done: !!currentKey(), t:'Подключите AI', a:'go-key'},
+    {id:'scan', done: state.receipts.some(r=>!r.demo), t:'Отсканируйте первый чек', label:true},
+    {id:'salary', done: state.salaryCycles.some(c=>!c.demo), t:'Внесите зарплату', a:'salary'},
+    {id:'backup', done: !!state.settings.lastBackupAt, t:'Сохраните копию данных', a:'export'}
+  ];
+}
+function quickStartHtml(){
+  if(state.settings.guideDone || state.settings.onboarded===false) return '';
+  const st = quickStartSteps(), n = st.filter(x=>x.done).length;
+  if(n===st.length){ state.settings.guideDone = true; setTimeout(save, 0); return ''; }
+  const next = st.find(x=>!x.done);
+  const item = x => {
+    const inner = `<span class="qs-ck ${x.done?'on':''}">${x.done?'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>':''}</span><span class="qs-t">${esc(x.t)}</span>${!x.done && x===next ? '<span class="qs-go">›</span>' : ''}`;
+    if(x.done) return `<div class="qs-i done">${inner}</div>`;
+    return x.label ? `<label for="fileInput" class="qs-i tap">${inner}</label>` : `<button type="button" class="qs-i tap" data-action="${x.a}">${inner}</button>`;
+  };
+  return `<div class="qs-card">
+    <div class="qs-h"><b>Быстрый старт</b><span class="qs-n">${n}/${st.length}</span><button type="button" class="qs-x" data-action="guide-dismiss" aria-label="Скрыть быстрый старт"><svg viewBox="0 0 12 12"><path d="M2.5 2.5l7 7M9.5 2.5l-7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>
+    <div class="qs-bar"><i style="width:${Math.round(n/st.length*100)}%"></i></div>
+    <div class="qs-list">${st.map(item).join('')}</div>
+    <button type="button" class="qs-guide tap" data-action="guide">Как пользоваться · 1 минута</button>
+  </div>`;
+}
+const GUIDE = [
+  ['#B69DF8','<path d="M12 3l1.9 5.6L19.5 10l-5.6 1.9L12 17.5l-1.9-5.6L4.5 10l5.6-1.4z"/>','Подключите AI','Вставьте бесплатный ключ Gemini (Google AI Studio) в Настройках — без него чеки не распознаются.','go-key','Открыть настройки'],
+  ['#0A84FF','<rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/>','Сканируйте чек','Фото бумажного чека, скриншот заказа или PDF-инвойс. Длинные скриншоты — целиком.','scan','Сканировать'],
+  ['#30D158','<path d="M4 6h16M4 12h10M4 18h7"/><path d="m15 17 2 2 4-4"/>','Проверьте позиции','AI заполнит товары, скидки и категории. Нажмите на строку, чтобы исправить, затем «Сохранить».'],
+  ['#FF9F0A','<rect x="3" y="6" width="18" height="13" rx="2.5"/><path d="M3 10h18M7 15h4"/>','Внесите зарплату','Появится свободный остаток до следующей зарплаты, а в день ЗП — итоги цикла с советами AI.','salary','Внести зарплату'],
+  ['#5E5CE6','<rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="18" height="8" rx="2"/>','Виджеты','Нажмите на виджет — раскроется, ещё раз — свернётся. «Изменить» — переставить, добавить или убрать.'],
+  ['#FF375F','<path d="M20 12 12 20l-8-8V4h8z"/><circle cx="8.5" cy="8.5" r="1.5"/>','Цены и возвраты','Нажмите на товар в чеке — история цены и где дешевле. Одежда и техника получают срок возврата.'],
+  ['#64D2FF','<path d="M12 15V3m0 0-4 4m4-4 4 4"/><path d="M4 15v3.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V15"/>','Сохраняйте копию','Данные хранятся только на телефоне. Раз в неделю делайте резервную копию в «Файлы».','export','Сделать копию']
+];
+function openGuide(){
+  const sh = openSheet({title:'Как пользоваться', tall:true});
+  sh.body.innerHTML = `<p class="gd-lead">${esc(APP_NAME)} — чеки, расходы и цены в одном месте. Семь шагов, меньше минуты.</p>
+    <div class="gd-list">${GUIDE.map(([c,ic,t,d,a,b],i)=>`<div class="gd-card" style="--gc:${c}">
+      <span class="gd-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ic}</svg><i>${i+1}</i></span>
+      <span class="gd-tx"><b>${esc(t)}</b><span>${esc(d)}</span>${a ? (a==='scan' ? `<label for="fileInput" class="gd-btn tap">${esc(b)} ›</label>` : `<button type="button" class="gd-btn tap" data-action="${a}" data-close="1">${esc(b)} ›</button>`) : ''}</span>
+    </div>`).join('')}</div>
+    <p class="foot" style="text-align:center;margin-top:14px">Гайд всегда доступен: Настройки → Как пользоваться</p>`;
+  $$('[data-close]', sh.body).forEach(b=>b.addEventListener('click', ()=>sh.close(), {capture:true}));
+  $$('label.gd-btn', sh.body).forEach(l=>l.addEventListener('click', ()=>setTimeout(()=>sh.close(), 50)));
+}
+
+
+/* ---------- единый стиль иконок: полупрозрачный круг в цвет значка (как в виджетах и GymScope) ---------- */
+function tintIcons(root){
+  (root||document).querySelectorAll('.settings-icon:not(.tint-ic), .opt-ic:not(.tint-ic)').forEach(el=>{
+    const bg = el.style.background || el.style.backgroundColor;
+    if(!bg) return;
+    el.style.setProperty('--cc', bg); el.style.background = ''; el.style.color = '';
+    el.classList.add('tint-ic');
+  });
+}
+tintIcons(document);
+new MutationObserver(ms=>{ for(const m of ms) for(const n of m.addedNodes) if(n.nodeType===1) tintIcons(n); }).observe(document.body, {childList:true, subtree:true});
+
+/* ---------- О приложении (версия обновляется с каждым релизом) ---------- */
+const APP_NAME = 'ReceiptOtrYAd';
+const APP_COMPANY = 'DgrD otrYAd';
+const APP_VERSION = '2.6.1';
+const APP_BUILD = '2026-12-20';
+const GYMSCOPE_URL = '';   // адрес GymScope на Vercel — подставьте, и строка в «О приложении» станет ссылкой
+const APP_CHANGES = [
+  ['2.6.1', 'Единая дизайн-система: одинаковые скругления, кнопки, иконки-круги, сиреневые переключатели'],
+  ['2.6.0', 'Гайд для новых пользователей: «Быстрый старт» на главной и «Как пользоваться» в Настройках'],
+  ['2.5.2', 'В «О приложении» убраны «Что нового» и «Приложения DgrD otrYAd»'],
+  ['2.5.1', '«Сводка периода» в аналитике всегда открыта'],
+  ['2.5.0', 'Фирменный стиль DgrD otrYAd, как в GymScope: тема DgrD Lilac, новая иконка, раздел «Приложения DgrD otrYAd»'],
+  ['2.4.2', 'Распознавание чека можно отменить кнопкой «Отменить и вернуться» — запрос к AI останавливается'],
+  ['2.4.1', 'Меню виджетов показывает, какие уже на экране, и позволяет убрать их одним нажатием'],
+  ['2.4.0', 'Новое имя ReceiptOtrYAd, виджеты раскрываются и сворачиваются по нажатию, единая «дышащая» анимация'],
+  ['2.3.1', 'Окно «О приложении», иконки экрана приветствия по центру'],
+  ['2.3.0', 'Компактная главная: свёрнутые блоки, исправления вёрстки и контраста'],
+  ['2.2.0', '«Поделиться» из других приложений, длинные скриншоты, многостраничные PDF'],
+  ['2.1.0', 'Залог за тару, возвраты и гарантии, личная инфляция, «Упущенный капитал»'],
+  ['2.0.0', 'Скидки, зарплатные циклы, виджеты, конструктор тем']
+];
+function renderAbout(){
+  const sub = $('#aboutSub'); if(!sub) return;
+  sub.textContent = `${APP_NAME} · версия\u00a0${APP_VERSION} · ${APP_COMPANY.replace(/ /g,'\u00a0')}`;   // название компании не разрывается
+  let bytes = 0; try{ bytes = (localStorage.getItem(LS_KEY)||'').length * 2; }catch(e){}
+  const size = bytes > 1048576 ? (bytes/1048576).toFixed(1).replace('.',',')+' МБ' : Math.max(1, Math.round(bytes/1024))+' КБ';
+  const row = (l, v) => `<div class="row"><span class="grow">${l}</span><span class="about-v">${v}</span></div>`;
+  $('#aboutBody').innerHTML =
+    row('Приложение', esc(APP_NAME)) +
+    row('Версия', `${esc(APP_VERSION)} <small>сборка от ${APP_BUILD.split('-').reverse().join('.')}</small>`) +
+    row('Разработчик', esc(APP_COMPANY)) +
+    row('Данные', `${state.receipts.length} ${plural(state.receipts.length,'чек','чека','чеков')} · ${size}`) +
+    row('Хранение', 'только на этом устройстве') +
+    ''   // «Что нового» и «Приложения DgrD otrYAd» убраны из окна по просьбе (история версий — в APP_CHANGES)
+    ;
+  $('#aboutFoot').textContent = `© ${APP_BUILD.slice(0,4)} ${APP_COMPANY}. Ключи API и данные не покидают устройство, кроме запросов к выбранному AI.`;
+}
+
 /* =====================================================================
    Компактный режим: второстепенное скрыто и «выплывает» по нажатию
    ===================================================================== */
@@ -3027,11 +3326,47 @@ function homeCtx(){
   const topSt = (()=>{ const m={}; rs.forEach(r=>m[r.store]=(m[r.store]||0)+receiptSpend(r)); return Object.entries(m).sort((a,b)=>b[1]-a[1])[0]; })();
   return {space:'home', p:'month', lines, total:spendOf(lines), rs, nE, entries, last:entries[0], topSt, S:computeStats('month')};
 }
-function widgetHtml(item, ctx, editing){
+/* Виджеты-«аккордеоны»: в свёрнутом виде — компактная строка (иконка, название, главное число),
+   по нажатию раскрываются с анимацией и так же сворачиваются. Баланс и сканер всегда открыты. */
+const ACC_FIXED = ['balance','actions','overview'];   // всегда открыты: баланс, сканер и «Сводка периода» в аналитике
+const ACC_OPEN_DEFAULT = ['feed'];
+function accOpen(space, id){
+  const m = state.settings.wopen || {}, k = space+':'+id;
+  return k in m ? !!m[k] : ACC_OPEN_DEFAULT.includes(id);
+}
+function widgetPeek(id, ctx, inner){
+  const def = WIDGETS[id];
+  const t = document.createElement('div');
+  try{ t.innerHTML = def.sizes.includes('1x1') ? (def.render('1x1', ctx) || '') : inner; }catch(e){ t.innerHTML = inner; }
+  const v = t.querySelector('.wt-v, .bk-v, .dep-v, .hero-amount, .mc-top b, .wc-h span');
+  const sub = t.querySelector('.wt-s');
+  const ic = t.querySelector('.wt-ic');
+  let value = v ? v.innerHTML : '';
+  let note = sub ? sub.textContent.trim() : '';
+  if(id==='top5'){ const S = ctx && ctx.S; const x = S && S.top && S.top[0]; value = ''; note = x ? `№1 · ${x.key || x.name || ''}` : ''; }
+  if(id==='stores'){ const S = ctx && ctx.S; const x = S && S.stores && S.stores[0]; value = x ? moneyHtml(x.sum) : ''; note = x ? x.store : ''; }
+  if(id==='feed'){ value = ''; const n = state.receipts.length + state.expenses.length; note = `${n} ${plural(n,'запись','записи','записей')}`; }
+  return {value, note, color: ic ? ic.style.getPropertyValue('--cc') : 'var(--blue)'};
+}
+function accHtml(item, ctx, inner, space){
+  const def = WIDGETS[item.id], open = accOpen(space, item.id), pk = widgetPeek(item.id, ctx, inner);
+  const color = pk.color || 'var(--blue)';
+  return `<div class="w acc s${item.size} ${open?'open':''}" data-wid="${item.id}" data-size="${item.size}">
+    <button type="button" class="acc-h" data-action="wtoggle" data-id="${item.id}" data-space="${space}" aria-expanded="${open}">
+      <span class="acc-ic" style="--cc:${color}">${def.icon}</span>
+      <span class="acc-t"><b>${esc(def.title)}</b>${pk.note?`<small>${esc(pk.note)}</small>`:''}</span>
+      ${pk.value?`<span class="acc-v num">${pk.value}</span>`:''}
+      <svg class="acc-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <div class="acc-b"><div class="acc-in"><div class="w-body">${inner}</div></div></div>
+  </div>`;
+}
+function widgetHtml(item, ctx, editing, space){
   const def = WIDGETS[item.id];
   let inner = '';
   try{ inner = def.render(item.size, ctx) || ''; }catch(e){ console.error(item.id, e); inner = ''; }
   if(!inner && !editing) return '';
+  if(!editing && space && !ACC_FIXED.includes(item.id)) return accHtml(item, ctx, inner, space);
   if(!inner) inner = `<div class="card w-empty"><span class="wt-ic" style="--cc:var(--text3)">${def.icon}</span><b>${esc(def.title)}</b><span>Нет данных за период</span></div>`;
   return `<div class="w s${item.size}" data-wid="${item.id}" data-size="${item.size}"><div class="w-body">${inner}</div>${editing?`<button class="w-del" data-wact="hide" aria-label="Скрыть виджет"><svg viewBox="0 0 12 12"><path d="M3 6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>${def.sizes.length>1?`<button class="w-size" data-wact="size" aria-label="Размер">${SIZE_LABEL[item.size]}</button>`:''}`:''}</div>`;
 }
@@ -3039,9 +3374,16 @@ function renderSpace(space, ctx){
   const host = spaceHost(space); if(!host) return;
   const editing = ui.editing===space;
   const items = getLayout(space).filter(it=>!it.hidden);
-  host.innerHTML = `<div class="space ${editing?'editing':''}" data-space="${space}">${items.map(it=>widgetHtml(it, ctx, editing)).join('')}</div>
+  host.innerHTML = `<div class="space ${editing?'editing':''}" data-space="${space}">${items.map(it=>widgetHtml(it, ctx, editing, space)).join('')}</div>
     ${editing ? '' : `<button class="btn-plain customize tap" data-action="edit-space" data-space="${space}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="2"/><rect x="13.5" y="3.5" width="7" height="7" rx="2"/><rect x="3.5" y="13.5" width="17" height="7" rx="2"/></svg>Настроить экран</button>`}`;
   for(const it of items){ const def = WIDGETS[it.id]; const el = host.querySelector(`.w[data-wid="${it.id}"]`); if(el && def.after) try{ def.after(el, ctx); }catch(e){ console.error(e); } }
+  $$('.w.acc .w-body > [data-action]', host).forEach(root=>{
+    if(root.classList.contains('feed-host')) return;
+    const a = document.createElement('button'); a.type = 'button'; a.className = 'w-go';
+    for(const at of [...root.attributes]) if(at.name.startsWith('data-')){ a.setAttribute(at.name, at.value); root.removeAttribute(at.name); }
+    a.innerHTML = 'Подробнее<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m9 6 6 6-6 6"/></svg>';
+    root.after(a);
+  });
   if(host.querySelector('#receiptFeed')) fillFeed(host.querySelector('#receiptFeed'));
   animateSubsBar();
   requestAnimationFrame(()=>requestAnimationFrame(()=>{
@@ -3092,16 +3434,35 @@ document.addEventListener('click', e=>{
   if(act==='reset'){ (async()=>{ const ok = await actionSheet({message:'Вернуть стандартный набор, порядок и размеры виджетов на этом экране?', actions:[{label:'Сбросить вид по умолчанию', style:'destructive', value:true}]}); if(ok){ relayout(space, items=>{ items.splice(0, items.length, ...defaultLayout(space)); }); toast('Вид по умолчанию восстановлен'); } })(); }
 }, true);
 function openWidgetPicker(space){
-  const items = getLayout(space); const hidden = items.filter(it=>it.hidden);
-  const sh = openSheet({title:'Добавить виджет', tall:true});
-  sh.body.innerHTML = hidden.length ? `<p class="foot" style="margin:2px 4px 12px">Нажмите на размер, чтобы добавить виджет в конец экрана.</p>
-    ${hidden.map(it=>{ const d = WIDGETS[it.id]; return `<div class="wp-row"><span class="wt-ic" style="--cc:var(--blue)">${d.icon}</span><div style="flex:1;min-width:0"><b>${esc(d.title)}</b><span>${esc(d.desc)}</span></div><div class="wp-sizes">${d.sizes.map(sz=>`<button data-add="${it.id}" data-sz="${sz}">${SIZE_LABEL[sz]}</button>`).join('')}</div></div>`; }).join('')}`
-    : `<div class="empty"><p>Все виджеты уже на экране. Скрыть лишние можно кнопкой «−» в режиме настройки.</p></div>`;
-  $$('[data-add]', sh.body).forEach(b=>b.onclick=()=>{
-    const id = b.dataset.add, sz = b.dataset.sz; sh.close(); haptic();
-    relayout(space, items=>{ const i = items.findIndex(x=>x.id===id); const [it] = items.splice(i,1); it.hidden = false; it.size = sz; const lastVis = items.map(x=>!x.hidden).lastIndexOf(true); items.splice(lastVis+1, 0, it); }, id);
-    setTimeout(()=>{ const el = spaceHost(space).querySelector(`.w[data-wid="${id}"]`); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 380);
-  });
+  const sh = openSheet({title:'Виджеты', tall:true});
+  const SZ = {'1x1':'Маленький','2x1':'Широкий','2x2':'Большой'};
+  function render(){
+    const items = getLayout(space), shown = items.filter(it=>!it.hidden), hidden = items.filter(it=>it.hidden);
+    const ic = d => `<span class="wt-ic" style="--cc:var(--blue)">${d.icon}</span>`;
+    sh.body.innerHTML = `
+      <div class="group-h">На экране · ${shown.length}</div>
+      ${shown.map(it=>{ const d = WIDGETS[it.id]; const fixed = ACC_FIXED.includes(it.id);
+        return `<div class="wp-row on" data-goto="${it.id}">${ic(d)}<div style="flex:1;min-width:0"><b>${esc(d.title)}</b><span>${SZ[it.size]||it.size} · ${fixed?'всегда открыт':accOpen(space,it.id)?'раскрыт':'свёрнут'}</span></div>
+          <span class="wp-on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span>
+          <button type="button" class="wp-rm" data-rm="${it.id}" aria-label="Убрать «${esc(d.title)}» с экрана"><svg viewBox="0 0 12 12"><path d="M3 6h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>`; }).join('')}
+      <div class="group-h">${hidden.length ? 'Можно добавить · '+hidden.length : 'Можно добавить'}</div>
+      ${hidden.length ? `<p class="foot" style="margin:-2px 4px 10px">Нажмите на размер — виджет появится в конце экрана.</p>` + hidden.map(it=>{ const d = WIDGETS[it.id];
+        return `<div class="wp-row">${ic(d)}<div style="flex:1;min-width:0"><b>${esc(d.title)}</b><span>${esc(d.desc)}</span></div><div class="wp-sizes">${d.sizes.map(z=>`<button type="button" data-add="${it.id}" data-sz="${z}" aria-label="Добавить: ${SZ[z]||z}">${z.replace('x','×')}</button>`).join('')}</div></div>`; }).join('')
+        : `<p class="foot" style="margin:0 4px">Все доступные виджеты уже на экране.</p>`}`;
+    $$('[data-add]', sh.body).forEach(b=>b.onclick=()=>{
+      const id = b.dataset.add, sz = b.dataset.sz; sh.close(); haptic();
+      relayout(space, items=>{ const i = items.findIndex(x=>x.id===id); const [it] = items.splice(i,1); it.hidden = false; it.size = sz; const lastVis = items.map(x=>!x.hidden).lastIndexOf(true); items.splice(lastVis+1, 0, it); }, id);
+      setTimeout(()=>{ const el = spaceHost(space).querySelector(`.w[data-wid="${id}"]`); if(el) el.scrollIntoView({behavior:'smooth', block:'center'}); }, 380);
+    });
+    $$('[data-rm]', sh.body).forEach(b=>b.onclick=e=>{
+      e.stopPropagation(); const id = b.dataset.rm; haptic();
+      relayout(space, items=>{ items.find(x=>x.id===id).hidden = true; }); render();
+      toastAction(`«${WIDGETS[id].title}» убран с экрана`, 'Вернуть', ()=>{ relayout(space, items=>{ items.find(x=>x.id===id).hidden = false; }, id); if(!sh.closed) render(); });
+    });
+    $$('[data-goto]', sh.body).forEach(r=>r.onclick=()=>{ const id = r.dataset.goto; sh.close();
+      setTimeout(()=>{ const el = spaceHost(space).querySelector(`.w[data-wid="${id}"]`); if(el){ el.scrollIntoView({behavior:'smooth', block:'center'}); el.classList.add('wp-flash'); setTimeout(()=>el.classList.remove('wp-flash'), 1300); } }, 380); });
+  }
+  render();
 }
 
 /* ---------- жесты: долгое нажатие → редактирование; удержание + перетаскивание ---------- */
@@ -3425,7 +3786,7 @@ function exportIcs(s){
   const start = s.nextDate.replace(/-/g,''), end = isoDate(new Date(pDate(s.nextDate).getTime()+36e5*30)).replace(/-/g,'');
   const stamp = new Date().toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
   const title = `Списание: ${s.name} — ${money(s.amount)}`;
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cheki//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+s.id+'@cheki.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'RRULE:FREQ='+({week:'WEEKLY',month:'MONTHLY',year:'YEARLY'}[s.period]),'SUMMARY:'+ie(title),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(`Завтра списание: ${s.name} ${money(s.amount)}`),'TRIGGER:-PT15H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DgrD otrYAd//ReceiptOtrYAd//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+s.id+'@cheki.app','DTSTAMP:'+stamp,'DTSTART;VALUE=DATE:'+start,'DTEND;VALUE=DATE:'+end,'RRULE:FREQ='+({week:'WEEKLY',month:'MONTHLY',year:'YEARLY'}[s.period]),'SUMMARY:'+ie(title),'TRANSP:TRANSPARENT','BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(`Завтра списание: ${s.name} ${money(s.amount)}`),'TRIGGER:-PT15H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)){ location.href = url; }
   else { const a=document.createElement('a'); a.href=url; a.download=(s.name||'subscription').replace(/[^\wа-яё -]/gi,'')+'.ics'; document.body.appendChild(a); a.click(); a.remove(); toast('Файл календаря сохранён'); }
@@ -3907,10 +4268,11 @@ function syncSettingsUI(){
     : 'Бесплатный ключ Gemini: <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.')
     + ' Ключ хранится только на этом устройстве (localStorage) и не попадает в резервную копию.';
   $('#currencySel').value = s.currency;
+  renderAbout();
   { const has = !!currentKey(); if(!has && ui.folds.ai===undefined) ui.folds.ai = true;   // без ключа раздел открыт сразу
     $('[data-fold="ai"]').classList.toggle('open', !!ui.folds.ai); $('#aiFoldHead').classList.toggle('open', !!ui.folds.ai);
     $('#aiFoldSub').textContent = (s.provider==='claude'?'Claude':'Gemini') + ' · ' + (has ? 'ключ добавлен ✓' : 'нужен API-ключ'); }
-  { const at = ThemeStore.active(); $('#themeCur').innerHTML = themeSwatch(at.id==='auto'?null:at.tokens); $('#themeCurName').textContent = at.name + (at.kind==='custom'?' · своя':''); }
+  { const at = ThemeStore.active(); $('#themeCur').innerHTML = themeSwatch(at.id==='auto'?null:at.tokens); $('#themeCurName').textContent = at.name + (at.kind==='custom' && !THEME_PRESETS.some(p=>p.id===at.id) ? ' · своя' : ''); }
   updateDataStats();
 }
 function newSinceBackup(){
@@ -3944,7 +4306,7 @@ async function exportBackup(){
     depositReturns: state.depositReturns
   };
   const json = JSON.stringify(data, null, 2);
-  const name = `cheki-backup-${isoDate(new Date())}.json`;
+  const name = `ReceiptOtrYAd-backup-${isoDate(new Date())}.json`;
   let file;
   try{ file = new File([json], name, {type:'application/json'}); }catch(e){}
   if(file && navigator.canShare && navigator.canShare({files:[file]})){
@@ -4212,10 +4574,10 @@ const isStandalone = () => (window.matchMedia && matchMedia('(display-mode: stan
 const isIOS = () => /iPhone|iPad|iPod/.test(navigator.userAgent);
 function notifyCardHtml(){
   if(!notifySupported()){
-    return `<div class="ntf-card"><b>${ICO.bell}Уведомления</b><span>${isIOS() && !isStandalone() ? 'На iPhone уведомления работают, когда «Чеки» добавлены на экран «Домой» (iOS 16.4+). Откройте приложение с иконки — и включите их здесь.' : 'Этот браузер не поддерживает уведомления. Добавьте сроки в Календарь — он напомнит сам.'}</span></div>`;
+    return `<div class="ntf-card"><b>${ICO.bell}Уведомления</b><span>${isIOS() && !isStandalone() ? 'На iPhone уведомления работают, когда «ReceiptOtrYAd» добавлено на экран «Домой» (iOS 16.4+). Откройте приложение с иконки — и включите их здесь.' : 'Этот браузер не поддерживает уведомления. Добавьте сроки в Календарь — он напомнит сам.'}</span></div>`;
   }
   if(Notification.permission==='granted') return `<div class="ntf-card on"><b>${ICO.bell}Напоминания включены</b><span>За 2 дня до конца срока возврата придёт уведомление «Осталось 2 дня, чтобы вернуть…». ${'periodicSync' in ServiceWorkerRegistration.prototype ? 'Проверка идёт и в фоне.' : 'Уведомление приходит, когда вы открываете приложение; чтобы напомнило при закрытом приложении — добавьте сроки в Календарь.'}</span></div>`;
-  if(Notification.permission==='denied') return `<div class="ntf-card"><b>${ICO.bell}Уведомления запрещены</b><span>Разрешите их в настройках телефона для «Чеки» или добавьте сроки в Календарь.</span></div>`;
+  if(Notification.permission==='denied') return `<div class="ntf-card"><b>${ICO.bell}Уведомления запрещены</b><span>Разрешите их в настройках телефона для «ReceiptOtrYAd» или добавьте сроки в Календарь.</span></div>`;
   return `<div class="ntf-card"><b>${ICO.bell}Напоминать о возврате</b><span>Пришлю уведомление за 2 дня до конца срока возврата.</span><button class="btn-primary tap" id="notifyOn" style="height:44px;margin-top:8px">Включить уведомления</button></div>`;
 }
 async function enableReturnNotifications(){
@@ -4274,7 +4636,7 @@ function exportReturnsIcs(list){
       'SUMMARY:'+ie(`Последний день возврата: ${it.name} (${r.store})`),'DESCRIPTION:'+ie(`${money(it.price)} · чек от ${fDate(r.date)}`),'TRANSP:TRANSPARENT',
       'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+ie(returnReminderText(it, r, 2)),'TRIGGER:-P2DT-10H','END:VALARM','END:VEVENT'].join('\r\n');
   });
-  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Cheki//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH', ...ev, 'END:VCALENDAR'].join('\r\n');
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//DgrD otrYAd//ReceiptOtrYAd//RU','CALSCALE:GREGORIAN','METHOD:PUBLISH', ...ev, 'END:VCALENDAR'].join('\r\n');
   const url = URL.createObjectURL(new Blob([ics],{type:'text/calendar;charset=utf-8'}));
   if(isIOS()){ location.href = url; }
   else { const a=document.createElement('a'); a.href=url; a.download='vozvraty.ics'; document.body.appendChild(a); a.click(); a.remove(); toast('Файл календаря сохранён'); }
@@ -4441,12 +4803,14 @@ async function scanFile(file, opts={}){
   catch(e){ toast(e.message,'warn'); if(opts.onClosed) opts.onClosed(false); return; }
   if(!currentKey()){ noKeyFlow(); if(opts.onClosed) opts.onClosed(false); return; }
   const prompt = buildPrompt() + fileContextText(prep, opts);
-  const run = media => aiRequest({prompt, b64: media.length===1 ? media[0].b64 : media, mime: media[0].mime});
+  const ac = new AbortController();   // «Отменить» на экране распознавания останавливает запрос к AI
+  const run = media => aiRequest({prompt, b64: media.length===1 ? media[0].b64 : media, mime: media[0].mime, signal: ac.signal});
   const pending = (async ()=>{
     let txt;
     try{ txt = await run(prep.tiles); }
     catch(e){
       // PDF не принят моделью (слишком сложный/зашифрованный) — пробуем страницами-картинками
+      if(e.cancelled) throw e;
       if(prep.kind==='pdf' && prep.bytes && !/ключ|key|лимит|соединени|время/i.test(e.message)){
         recogStatus('Модель не прочитала PDF — извлекаю страницы…');
         const r = await pdfToImages(prep.bytes, 10);
@@ -4470,7 +4834,7 @@ async function scanFile(file, opts={}){
   openReview(normalizeReceipt({store:'', items:[]}), {isNew:true, image:prep.dataUrl, pdfName: prep.kind==='pdf' ? prep.name : null, fileNote: prep.note || null,
     badge: opts.queue ? `«Поделиться» · ${opts.queue.i} из ${opts.queue.n}` : (opts.shared ? 'Из «Поделиться»' : null),
     file: prep.kind==='pdf' ? {b64:prep.b64, mime:'application/pdf', name:prep.name} : (prep.tiles.length>1 ? {b64:prep.dataUrl.split(',')[1], mime:'image/jpeg', name:prep.name||null} : {b64:prep.b64, mime:prep.mime, name:null}),
-    pending, onSaved: opts.onSaved, onClosed: opts.onClosed,
+    pending, onSaved: opts.onSaved, onClosed: opts.onClosed, onCancel: () => ac.abort(),
     onError: async e=>{
       const a = await actionSheet({title:'Не удалось распознать', message:e.message||String(e), actions:[{label:'Повторить', value:'retry'},{label:'Вставить JSON вручную', value:'manual'}].concat(opts.shared?[{label:'Оставить во «Входящих»', value:'keep'}]:[])});
       if(a==='retry') scanFile(file, opts);
@@ -4971,6 +5335,18 @@ function renderAll(){
   renderReceipts(); renderAnalytics(); renderPrices(); updateDataStats();
 }
 const ACTIONS = {
+  'guide': () => openGuide(),
+  'guide-dismiss': () => { state.settings.guideDone = true; save(); haptic(); renderReceipts(); toast('Гайд остался в Настройках → Как пользоваться'); },
+  'go-key': () => { closeAllSheets(); switchTab('settings'); ui.folds.ai = true; syncSettingsUI(); setTimeout(()=>{ const i = $('#apiKey'); if(i){ i.scrollIntoView({behavior:'smooth', block:'center'}); i.focus(); } }, 380); },
+  'wtoggle': (d, el) => {
+    if(ui.editing) return;
+    const w = el.closest('.w'); if(!w) return;
+    const open = !w.classList.contains('open');
+    w.classList.toggle('open', open); el.setAttribute('aria-expanded', open);
+    const m = state.settings.wopen = state.settings.wopen || {}; m[d.space+':'+d.id] = open; save();
+    haptic();
+    if(open) setTimeout(()=>{ const r = w.getBoundingClientRect(); if(r.bottom > innerHeight - 90) window.scrollBy({top: Math.min(r.bottom - innerHeight + 110, r.top - 70), behavior:'smooth'}); }, 360);
+  },
   'fold': d => toggleFold(d.id),
   'feed-search': () => { ui.feedQuery = ''; openFeedSheet(); setTimeout(()=>{ const i = $$('.sheet .feed-search').pop(); if(i) i.focus(); }, 420); },
   'deposit-return': () => openDepositReturn(),
@@ -5043,23 +5419,10 @@ $('#currencySel').addEventListener('change', e=>{ state.settings.currency = e.ta
 /* =====================================================================
    PWA: иконка и манифест (генерируются на лету — всё в одном файле)
    ===================================================================== */
+const APP_ICON = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%2309090b%22/%3E%3Cg%20transform%3D%22translate%28256%20256%29%20scale%281.0%29%20translate%28-256%20-246%29%22%3E%3Cg%20transform%3D%22translate%2812%2012%29%22%3E%0A%20%20%3Cpath%20d%3D%22M206%20120h176a22%2022%200%200%201%2022%2022v236l-26-18-26%2018-26-18-26%2018-26-18-26%2018-26-18-26%2018V142a22%2022%200%200%201%2022-22z%22%20fill%3D%22%23b69df8%22%20opacity%3D%22.62%22%20transform%3D%22translate%28-78%20-18%29%22/%3E%0A%20%20%3Cpath%20d%3D%22M168%20104h176a22%2022%200%200%201%2022%2022v262l-27-19-27%2019-27-19-28%2019-27-19-27%2019-27-19-28%2019V126a22%2022%200%200%201%2022-22z%22%20fill%3D%22%23b69df8%22/%3E%0A%20%20%3Crect%20x%3D%22196%22%20y%3D%22164%22%20width%3D%22120%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%2309090b%22/%3E%0A%20%20%3Crect%20x%3D%22196%22%20y%3D%22214%22%20width%3D%22120%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%2309090b%22/%3E%0A%20%20%3Crect%20x%3D%22196%22%20y%3D%22264%22%20width%3D%2272%22%20height%3D%2222%22%20rx%3D%2211%22%20fill%3D%22%2309090b%22/%3E%0A%20%20%3Ccircle%20cx%3D%22300%22%20cy%3D%22275%22%20r%3D%2215%22%20fill%3D%22%2309090b%22/%3E%0A%3C/g%3E%0A%3C/g%3E%3C/svg%3E';
+const GYMSCOPE_ICON = 'data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20width%3D%22512%22%20height%3D%22512%22%20viewBox%3D%220%200%20512%20512%22%3E%3Crect%20width%3D%22512%22%20height%3D%22512%22%20rx%3D%22112%22%20fill%3D%22%2309090b%22/%3E%3Cg%20transform%3D%22translate%28256%20256%29%20scale%281.0%29%20translate%28-256%20-256%29%22%3E%3Crect%20x%3D%22150%22%20y%3D%22241%22%20width%3D%22212%22%20height%3D%2230%22%20rx%3D%2215%22%20fill%3D%22%23b69df8%22/%3E%3Crect%20x%3D%2296%22%20y%3D%22176%22%20width%3D%2244%22%20height%3D%22160%22%20rx%3D%2216%22%20fill%3D%22%23b69df8%22/%3E%3Crect%20x%3D%2258%22%20y%3D%22206%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23b69df8%22%20opacity%3D%22.62%22/%3E%3Crect%20x%3D%22372%22%20y%3D%22176%22%20width%3D%2244%22%20height%3D%22160%22%20rx%3D%2216%22%20fill%3D%22%23b69df8%22/%3E%3Crect%20x%3D%22426%22%20y%3D%22206%22%20width%3D%2228%22%20height%3D%22100%22%20rx%3D%2212%22%20fill%3D%22%23b69df8%22%20opacity%3D%22.62%22/%3E%3C/g%3E%3C/svg%3E';
 (function setupPWA(){
-  try{
-    const S=512, c=document.createElement('canvas'); c.width=c.height=S; const x=c.getContext('2d');
-    const g=x.createLinearGradient(0,0,S,S); g.addColorStop(0,'#2a2a2e'); g.addColorStop(1,'#050505'); x.fillStyle=g; x.fillRect(0,0,S,S);
-    const rg=x.createRadialGradient(120,90,10,120,90,360); rg.addColorStop(0,'rgba(10,132,255,.35)'); rg.addColorStop(1,'rgba(10,132,255,0)'); x.fillStyle=rg; x.fillRect(0,0,S,S);
-    // чек
-    const L=146,R=366,T=92,B=410,z=18;
-    x.beginPath(); x.moveTo(L+22,T); x.lineTo(R-22,T); x.quadraticCurveTo(R,T,R,T+22); x.lineTo(R,B);
-    for(let i=0, px=R; px>L; i++){ px -= z; x.lineTo(Math.max(L,px), i%2? B : B-z); }
-    x.lineTo(L,T+22); x.quadraticCurveTo(L,T,L+22,T); x.closePath();
-    x.fillStyle='#fff'; x.fill();
-    x.fillStyle='#1C1C1E'; [[188,150,136],[188,196,100],[188,242,120]].forEach(([a,b,w])=>{ x.beginPath(); x.roundRect?x.roundRect(a,b,w,16,8):x.rect(a,b,w,16); x.fill(); });
-    x.fillStyle='#30D158'; x.beginPath(); x.roundRect?x.roundRect(188,300,136,40,12):x.rect(188,300,136,40); x.fill();
-    const png = c.toDataURL('image/png');
-    const img = $('#appIconImg'); if(img) img.src = png;
-    window.__iconCanvas = c;
-  }catch(e){}
+  const img = $('#appIconImg'); if(img) img.src = APP_ICON;   // та же иконка, что на экране «Домой»: сиреневый чек на #09090b, как гантель GymScope
 })();
 
 /* ---------- офлайн-режим: service worker ---------- */
@@ -5104,6 +5467,8 @@ const TOKEN_DEFAULTS = {bg:'#000000', card:'#111214', accent:'#0A84FF', save:'#3
   radius:20, borderW:0.5, borderA:7, shadow:'none', shadowK:0, font:'system', scale:100};
 /* Пресеты. legacy — исходная, «ручная» вёрстка темы; при редактировании превращается в настраиваемую. */
 const THEME_PRESETS = [
+  {id:'dgrd', name:'DgrD Lilac', brand:true, tokens:{bg:'#09090B', card:'#131217', accent:'#B69DF8', save:'#6EE7B7', text:'#F5F3FA', text2:'#B3B2B8', radius:24, borderW:1, borderA:8, shadow:'none', shadowK:0, font:'system', scale:100, danger:'#F27D72', control:'#1D1B24'}},
+  {id:'dgrd-light', name:'DgrD Light', brand:true, tokens:{bg:'#F2F2F7', card:'#FFFFFF', accent:'#6B4FD8', save:'#15803D', text:'#1C1C1E', text2:'#5C5C63', radius:24, borderW:1, borderA:8, shadow:'soft', shadowK:14, font:'system', scale:100, danger:'#D9382B', control:'#ECECF1'}},
   {id:'classic', name:'Классическая', legacy:'black', tokens:{...TOKEN_DEFAULTS}},
   {id:'violet', name:'Сирень', legacy:'violet', tokens:{bg:'#0D0A14', card:'#161224', accent:'#8B5CF6', save:'#10B981', text:'#F8F5FF', text2:'#B3A8CC', radius:20, borderW:1, borderA:14, shadow:'soft', shadowK:30, font:'system', scale:100}},
   {id:'light', name:'Светлая', legacy:'light', tokens:{bg:'#F2F2F7', card:'#FFFFFF', accent:'#007AFF', save:'#059669', text:'#000000', text2:'#6C6C70', radius:20, borderW:0.5, borderA:6, shadow:'soft', shadowK:20, font:'system', scale:100}},
@@ -5122,7 +5487,7 @@ function contrast(a,b){ const x = lum(a), y = lum(b); return (Math.max(x,y)+.05)
 function mixHex(a,b,t){ const A = hexRgb(a), B = hexRgb(b); return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('').toUpperCase(); }
 const rgba = (h,a) => { const [r,g,b] = hexRgb(h); return `rgba(${r},${g},${b},${+a.toFixed(3)})`; };
 const isLightBg = t => lum(t.bg) > .4;
-function readableOn(bg){ return contrast('#FFFFFF', bg) >= contrast('#111111', bg) ? '#FFFFFF' : '#111111'; }
+function readableOn(bg){ return contrast('#FFFFFF', bg) >= contrast('#0E0B16', bg) ? '#FFFFFF' : '#0E0B16'; }
 function sanitizeTokens(t){
   t = Object.assign({}, TOKEN_DEFAULTS, t||{});
   const out = {};
@@ -5135,6 +5500,8 @@ function sanitizeTokens(t){
   out.shadowK = Math.round(clamp(t.shadowK,0,100,0));
   out.font = FONT_STACKS[t.font] ? t.font : 'system';
   out.scale = Math.round(clamp(t.scale,85,125,100));
+  out.danger = normHex(t.danger) || null;     // фирменная тема DgrD: мягкий коралловый вместо красного
+  out.control = normHex(t.control) || null;   // сплошной цвет полей и переключателей, как в GymScope
   return out;
 }
 /* токены → CSS-переменные */
@@ -5153,7 +5520,9 @@ function themeVars(t){
     '--tint':rgba(t.text, light ? .055 : .08), '--seg-thumb': light ? t.card : mixHex(t.card, t.text, .24),
     '--rk':(t.radius/20).toFixed(3), '--bw':t.borderW+'px', '--shadow':shadow, '--font':FONT_STACKS[t.font],
     '--font-num': t.font==='system' ? FONT_STACKS.rounded : FONT_STACKS[t.font], '--fs':(t.scale/100).toFixed(3),
-    '--accent-soft':rgba(t.accent,.16), '--glow':t.accent
+    '--accent-soft':rgba(t.accent,.16), '--glow':t.accent,
+    ...(t.danger ? {'--red':t.danger} : {}),
+    ...(t.control ? {'--track':t.control} : {})
   };
 }
 const ThemeStore = {
@@ -5299,7 +5668,7 @@ function openThemeStudio(){
     $('#tcShare',B).onclick = async ()=>{
       const name = $('#tcName',B).value.trim() || sel.name;
       const code = ThemeStore.exportCode(name, draft);
-      if(navigator.share){ try{ await navigator.share({title:'Тема для «Чеки»', text:code}); return; }catch(e){ if(e.name==='AbortError') return; } }
+      if(navigator.share){ try{ await navigator.share({title:'Тема для «ReceiptOtrYAd»', text:code}); return; }catch(e){ if(e.name==='AbortError') return; } }
       toast(await copyText(code) ? 'Код темы скопирован' : 'Не удалось скопировать','ok');
     };
     $('#tcImport',B).onclick = ()=>{
@@ -5358,8 +5727,8 @@ function openOnboarding(){
   o.innerHTML = `<button class="onb-skip">Пропустить</button>
   <div class="onb-track">
     <section class="onb-slide">
-      <div class="onb-art">${ART.receipt}</div>
-      <h1>Чеки</h1><p class="onb-sub">Расходы и цены под контролем</p>
+      <div class="onb-art onb-brand"><img src="${APP_ICON}" alt=""></div>
+      <h1>ReceiptOtrYAd</h1><p class="onb-sub">Расходы и цены под контролем</p><div class="onb-fam"><img src="${APP_ICON}" alt=""><img src="${GYMSCOPE_ICON}" alt=""><span>Семейство приложений <b>DgrD&nbsp;otrYAd</b> · вместе с&nbsp;GymScope</span></div>
       <div class="onb-feats">
         <div><span class="onb-ic" style="--cc:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5A2.5 2.5 0 0 1 5.5 6h1.8l1.5-2h6.4l1.5 2h1.8A2.5 2.5 0 0 1 21 8.5v9a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/><circle cx="12" cy="13" r="3.6"/></svg></span><div><b>Сканируйте чеки</b><span>AI разбирает позиции, категории и цену за кг/л</span></div></div>
         <div><span class="onb-ic" style="--cc:#FF9F0A"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 3.3A9 9 0 1 0 20.7 13.5H10.5z"/><path d="M13.5 2.5a8.5 8.5 0 0 1 8 8h-8z"/></svg></span><div><b>Смотрите, куда уходят деньги</b><span>Категории, импульсные траты, подписки</span></div></div>
@@ -5375,7 +5744,7 @@ function openOnboarding(){
     </section>
     <section class="onb-slide">
       <h2>Оформление</h2><p class="onb-sub">Можно поменять в любой момент в Настройках.</p>
-      <div class="onb-themes">${[['auto','Авто','linear-gradient(135deg,#F2F2F7 50%,#000 50%)'],['light','Светлая','#F2F2F7'],['black','OLED','#000'],['violet','Сирень','linear-gradient(160deg,#211933,#0D0A14)']].map(([v,l,bg])=>`<button class="onb-theme ${(s0.theme||'black')===v?'on':''}" data-t="${v}"><span class="sw" style="background:${bg}"><i></i><i></i></span>${l}</button>`).join('')}</div>
+      <div class="onb-themes">${[['dgrd','DgrD Lilac','linear-gradient(160deg,#1D1B24,#09090B)'],['dgrd-light','DgrD Light','#F2F2F7'],['black','OLED','#000'],['auto','Авто','linear-gradient(135deg,#F2F2F7 50%,#000 50%)']].map(([v,l,bg])=>`<button class="onb-theme ${((s0.theme==='custom'?s0.themeId:s0.theme)||'dgrd')===v?'on':''}" data-t="${v}"><span class="sw" style="background:${bg}"><i></i><i></i></span>${l}</button>`).join('')}</div>
     </section>
   </div>
   <div class="onb-foot"><div class="onb-dots"><i class="on"></i><i></i><i></i></div><button class="btn-primary" id="onbNext">Далее</button><button class="onb-demo" id="onbDemo">Начать с демо-данными</button></div>`;
@@ -5388,7 +5757,9 @@ function openOnboarding(){
   const note = () => { $('#onbNote',o).innerHTML = state.settings.provider==='claude' ? 'Ключ: <b>console.anthropic.com</b>' : 'Бесплатный ключ: <b>aistudio.google.com/apikey</b>'; $('#onbKey',o).value = (state.settings.provider==='claude'?state.settings.claudeKey:state.settings.geminiKey)||''; };
   $$('#onbProv button',o).forEach(b=>b.onclick=()=>{ state.settings.provider=b.dataset.p; $$('#onbProv button',o).forEach(x=>x.classList.toggle('on',x===b)); note(); haptic(); });
   $('#onbKey',o).oninput = e => { state.settings[state.settings.provider==='claude'?'claudeKey':'geminiKey'] = e.target.value.trim(); };
-  $$('.onb-theme',o).forEach(b=>b.onclick=()=>{ state.settings.theme=b.dataset.t; $$('.onb-theme',o).forEach(x=>x.classList.toggle('on',x===b)); applyTheme(); renderAll(); haptic(); });
+  $$('.onb-theme',o).forEach(b=>b.onclick=()=>{ const p = THEME_PRESETS.find(x=>x.id===b.dataset.t);
+    if(p && p.brand) ThemeStore.commit({id:p.id, name:p.name, tokens:p.tokens}); else { state.settings.theme=b.dataset.t; delete state.settings.themeTokens; applyTheme(); }
+    $$('.onb-theme',o).forEach(x=>x.classList.toggle('on',x===b)); renderAll(); haptic(); });
   const finish = demo => { state.settings.onboarded = true; save(); syncSettingsUI(); o.classList.remove('show'); setTimeout(()=>{ o.remove(); unlockScroll(); if(demo) loadDemo(); enterView(ui.tab); }, 350); };
   $('#onbNext',o).onclick = () => page<2 ? go(page+1) : finish(false);
   $('#onbDemo',o).onclick = () => finish(true);
@@ -5396,6 +5767,16 @@ function openOnboarding(){
   note(); sync();
 }
 /* ---------- старт ---------- */
+if(!state.settings.brand1){   // 2.5.0: фирменный стиль DgrD otrYAd (как в GymScope); своя тема пользователя не трогается
+  state.settings.brand1 = true;
+  const t = state.settings.theme || 'black';
+  if(t!=='custom' || !state.settings.themeTokens){
+    const wantLight = t==='light' || (t==='auto' && matchMedia('(prefers-color-scheme: light)').matches);
+    const p = THEME_PRESETS.find(x=>x.id===(wantLight?'dgrd-light':'dgrd'));
+    state.settings.theme = 'custom'; state.settings.themeTokens = {...p.tokens}; state.settings.themeId = p.id; state.settings.themeName = p.name;
+  }
+  save(); applyTheme();
+}
 if(migrateState(state)) save();   // схема данных v1 → v2 (поля скидок, itemCategory, sourceType)
 function runSubs(){ const n = processSubs(); if(n){ save(); renderAll(); toast(`Добавлены регулярные платежи: ${n}`); } }
 syncSettingsUI();
